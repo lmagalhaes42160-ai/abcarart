@@ -111,7 +111,7 @@ const page=()=>document.documentElement.dataset.v=PAGES[location.hash.slice(1)]|
 </style>
 <div class="facts" data-g="accueil"><ul><li><b>Fait à la main</b>Sur tablette, trait par trait</li><li><b>4 à 5 h minimum</b>De travail sur chaque dessin</li><li><b>Tu payes après</b>Une fois le dessin terminé</li><li><b>3 retouches</b>Comprises dans chaque formule</li></ul></div>
 <section class="band" data-g="accueil"><div class="wrap">
-  <h2>Par où tu commences ?</h2>
+  <h2>Par où veux-tu commencer ?</h2>
   <div class="mur">
     <a href="#formules"><img src="amg.webp" alt=""><span><b>Les formules →</b>20, 40 ou 60 €</span></a>
     <a href="#galerie"><img src="porsche.webp" alt="" style="object-position:50% 62%"><span><b>La galerie →</b>Mes derniers dessins</span></a>
@@ -198,7 +198,7 @@ details p{margin:0 0 18px;color:var(--mute)}
 </style>
 <section class="band" id="faq" data-g="etapes"><div class="wrap">
   <h2>Tes questions</h2>
-  <details><summary>Quelle photo je t'envoie ?</summary><p>Une photo nette, prise de jour, avec la voiture en entier. Si tu en as plusieurs sous différents angles, envoie-les toutes, surtout pour la Prestige.</p></details><details><summary>Ça prend combien de temps ?</summary><p>Un dessin me demande 4 à 5 h de travail minimum, plus pour une Prestige. On voit ensemble la date quand tu commandes. Si c'est pour un anniversaire, dis-le-moi dès le début.</p></details><details><summary>Je paye quand ?</summary><p>Après, une fois ton dessin terminé.</p></details><details><summary>Je peux demander des retouches ?</summary><p>Oui, 3 retouches sont comprises, quelle que soit ta formule.</p></details><details><summary>Je reçois quoi exactement ?</summary><p>Ton dessin signé, en fichier haute définition.</p></details><details><summary>Tu dessines toutes les voitures ?</summary><p>Oui, la tienne aussi : citadine, sportive, ancienne ou 4x4. Pas besoin d'avoir une GT3 RS !</p></details><details><summary>C'est possible pour offrir ?</summary><p>Oui. Il me faut juste une photo de la voiture, et tu peux faire ajouter un prénom ou un petit texte avec la Signature ou la Prestige.</p></details>
+  <details><summary>Quelle photo dois-je t'envoyer ?</summary><p>Une photo nette, prise de jour, avec la voiture en entier. Si tu en as plusieurs sous différents angles, envoie-les toutes, surtout pour la Prestige.</p></details><details><summary>Combien de temps faut-il ?</summary><p>Un dessin me demande 4 à 5 h de travail minimum, plus pour une Prestige. On voit ensemble la date quand tu commandes. Si c'est pour un anniversaire, dis-le-moi dès le début.</p></details><details><summary>Quand dois-je payer ?</summary><p>Après, une fois ton dessin terminé.</p></details><details><summary>Puis-je demander des retouches ?</summary><p>Oui, 3 retouches sont comprises, quelle que soit ta formule.</p></details><details><summary>Que vais-je recevoir exactement ?</summary><p>Ton dessin signé, en fichier haute définition.</p></details><details><summary>Dessines-tu toutes les voitures ?</summary><p>Oui, la tienne aussi : citadine, sportive, ancienne ou 4x4. Pas besoin d'avoir une GT3 RS !</p></details><details><summary>Puis-je offrir un dessin ?</summary><p>Oui. Il me faut juste une photo de la voiture, et tu peux faire ajouter un prénom ou un petit texte avec la Signature ou la Prestige.</p></details>
   <div class="next"><a class="btn" href="#commande">Commander</a><a class="btn ghost" href="#formules">Voir les formules →</a></div>
 </div></section>
 
@@ -243,7 +243,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
         <label>Comment te recontacter (Instagram, email ou téléphone)<input id="reach" required></label>
         <input type="checkbox" name="botcheck" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <button class="btn" type="submit" id="send">Envoyer ma commande</button>
-        <p class="note" style="margin:0">Tes infos servent seulement à te recontacter pour ton dessin.</p>
+        <p class="note" style="margin:0">Tes informations servent seulement à te recontacter pour ton dessin.</p>
         <p id="sent" role="status" style="margin:0;min-height:22px;font-weight:500"></p>
       </form>
     </div>
@@ -268,7 +268,7 @@ footer img{width:56px;height:56px;border-radius:50%}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img src="logo.webp" alt="">AB CAR <b>ART</b></a>
-    <span>Automotive illustration · Your car. Your story.</span>
+    <span>Illustration automobile · Ta voiture. Ton histoire.</span>
     <span><a href="https://instagram.com/ab_car_wash_42">Instagram</a> · <a href="https://www.tiktok.com/@ab1car1wash">TikTok</a></span>
   </div>
   <div class="wrap" id="legal" hidden style="margin-top:16px"><small><b>Mentions légales :</b> <span id="editeur"></span></small></div>
@@ -370,11 +370,11 @@ Contact : ${v("reach") || "…"}`;
       });
       if (!r.ok) throw new Error("Erreur " + r.status);
       out.style.color = "#5fd38a";
-      out.textContent = "Commande envoyée ! Je te recontacte très vite. Envoie-moi aussi les photos de ta voiture en DM.";
+      out.textContent = "Commande envoyée ! Je te recontacte très vite. Envoie-moi aussi les photos de ta voiture en message privé.";
       $("f").reset(); document.querySelector('input[name=plan][value="' + p.id + '"]').checked = true; update();
     } catch (err) {
       out.style.color = "#ff6b6b";
-      out.textContent = "L'envoi n'a pas marché. Copie ta demande à droite et envoie-la-moi en DM.";
+      out.textContent = "L'envoi n'a pas marché. Copie ta demande à droite et envoie-la-moi en message privé.";
     }
     btn.disabled = false; btn.textContent = "Envoyer ma commande";
   });
