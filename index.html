@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AB Car Art</title>
+<meta name="description" content="Dessin de ta voiture fait à la main à partir d'une photo, signé et en haute définition. Trois formules : 20, 40 et 60 €. Tu payes après.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier de préparation auto, sûr de lui, direct
+   IDEA: la page se comporte comme un garage de course la nuit : vitrine éclairée, fiches techniques
+   PICTURE: la GT3 RS dessinée, grande, sous un halo rouge
+   COLOUR and TYPE: noir profond, chrome #d9d9d9, rouge course #e10600 ; Saira Condensed + Inter
+   LAYOUT: barre de nav, hero, 3 formules, galerie défilante, étapes, formulaire, pied de page */
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#141416;--line:#2a2a2e;--ink:#f2f2f2;--mute:#a3a3a8;--red:#e10600;--chrome:#d9d9d9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px)}
+img{display:block;max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ff1a0d}
+.btn.ghost{background:transparent;border:1px solid var(--chrome);color:var(--chrome)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.lead{color:var(--mute);max-width:60ch;margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Saira Condensed";font-weight:800;font-size:22px;letter-spacing:.5px}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand b{color:var(--red)}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);padding:10px 12px;font-weight:500}
+.links a:hover{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px}
+html[data-v=accueil] [data-g]:not([data-g=accueil]),html[data-v=formules] [data-g]:not([data-g=formules]),html[data-v=galerie] [data-g]:not([data-g=galerie]),html[data-v=etapes] [data-g]:not([data-g=etapes]),html[data-v=commande] [data-g]:not([data-g=commande]){display:none!important}
+.nav .wrap{flex-wrap:nowrap}.links{flex-wrap:nowrap}.links a{white-space:nowrap;border-bottom:3px solid transparent}.links a[aria-current]{color:var(--ink);border-color:var(--red)}
+.burger{display:none}
+@media(max-width:900px){.nav .wrap{gap:10px}.brand{margin-right:auto}.nav .btn{order:2;padding:0 16px;font-size:15px}.burger{order:3;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.burger i{width:18px;height:12px;border-block:2px solid;position:relative}.burger i::after{content:"";position:absolute;inset:3px 0 auto;height:2px;background:currentColor}
+.links{display:none;position:absolute;z-index:3;left:0;right:0;top:100%;background:var(--bg2);border-bottom:1px solid var(--line);padding:6px 16px 14px;box-shadow:0 30px 50px rgba(0,0,0,.6)}.nav.open .links{display:block}.links a{display:block;padding:14px 0;font-size:18px;border:0;color:var(--ink)}.links a+a{border-top:1px solid var(--line)}.links a[aria-current]{color:#ff5a50}.nav.open .peek{display:none}}
+@media(max-width:400px){.brand{font-size:0;gap:0}}
+.peek{position:absolute;top:100%;left:50%;width:84px;height:0;pointer-events:none;visibility:hidden}.peek img{display:block;width:100%;height:auto;max-width:none}.pt{position:absolute;top:0;left:11px;width:62px;height:62px;overflow:hidden}.pt img{transform:translateY(-105%) rotate(180deg)}.peek .pm{position:absolute;left:0;bottom:-8px;transform:rotate(180deg) scaleY(0);transform-origin:50% 22%}
+.peek.go{visibility:visible}.peek.go .pt img{animation:coucou 6s ease-in-out infinite}.peek.go .pm{animation:mains 6s ease-out infinite}
+@keyframes coucou{0%,54%{transform:translateY(-105%) rotate(180deg)}62%{transform:translateY(-22%) rotate(180deg)}66%,84%{transform:translateY(-25%) rotate(180deg)}92%,100%{transform:translateY(-105%) rotate(180deg)}}
+@keyframes mains{0%,48%{transform:rotate(180deg) scaleY(0)}53%,93%{transform:rotate(180deg) scaleY(1)}98%,100%{transform:rotate(180deg) scaleY(0)}}
+</style>
+<script>
+// quelle page montrer pour chaque #lien
+const PAGES={'top': 'accueil', 'formules': 'formules', 'galerie': 'galerie', 'etapes': 'etapes', 'faq': 'etapes', 'commande': 'commande'};
+const page=()=>document.documentElement.dataset.v=PAGES[location.hash.slice(1)]||"accueil";page();
+</script>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.webp" alt="Logo AB Car Art">AB CAR <b>ART</b></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+    <nav class="links" id="menu" aria-label="Navigation principale"><a href="#top">Accueil</a><a href="#formules">Formules</a><a href="#galerie">Galerie</a><a href="#etapes">Comment ça marche</a><a href="#faq">Questions</a></nav>
+    <a class="btn" href="#commande">Commander</a>
+  </div>
+  <span class="peek" id="peek" aria-hidden="true"><span class="pt"><img src="turbo_face_dents.png" alt=""></span><img class="pm" src="turbo_mains.png" alt=""></span>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 70% 55%,rgba(225,6,0,.28),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .logo{width:min(240px,55vw);margin-bottom:20px;mix-blend-mode:screen}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 span{display:block;color:var(--chrome);font-style:italic}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.shot{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px var(--line);transform:rotate(-1.5deg);animation:in .9s ease-out both}
+.shot img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.75);padding:6px 12px;border-radius:999px;font-size:13px;color:var(--chrome)}
+@keyframes in{from{opacity:0;transform:translateX(40px) rotate(-1.5deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .logo{margin-inline:auto}.hero .txt{text-align:center}.hero .lead{margin-inline:auto}.hero .cta{justify-content:center}}
+</style>
+<section class="hero band" id="top" data-g="accueil">
+  <div class="wrap">
+    <div class="txt">
+      <img class="logo" src="logo.webp" alt="AB Car Art, automotive illustration">
+      <h1>Ta voiture,<span>dessinée à la main.</span></h1>
+      <p class="lead">Envoie-moi une photo de ta voiture, je la transforme en illustration unique et signée. Pour toi, pour offrir ou pour ton garage.</p>
+      <div class="cta"><a class="btn" href="#formules">Voir les formules</a><a class="btn ghost" href="#galerie">Voir mes dessins</a></div>
+    </div>
+    <figure class="shot" style="margin:0"><img src="gt3rs.webp" alt="Dessin d'une Porsche 911 GT3 RS blanche devant des montagnes"><figcaption>Porsche 911 GT3 RS, formule Signature</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.facts{background:var(--red);color:#fff;padding:18px max(5vw,16px)}
+.facts ul{max-width:1240px;margin:auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;font-size:15px;line-height:1.35}
+.facts b{display:block;font:800 24px/1.1 "Saira Condensed",Impact,sans-serif}
+@media(max-width:800px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.mur a{position:relative;display:block;height:300px;border-radius:16px;overflow:hidden;text-decoration:none;border:1px solid var(--line)}
+.mur img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.mur a:hover img{transform:scale(1.04)}
+.mur span{position:absolute;inset:auto 0 0;padding:50px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.92) 65%);font-size:15px;color:#d6d6da}
+.mur b{display:block;font:800 28px/1.1 "Saira Condensed",Impact,sans-serif;color:#fff}
+@media(max-width:800px){.mur{grid-template-columns:minmax(0,1fr);gap:12px}.mur a{height:170px}}
+.next{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+</style>
+<div class="facts" data-g="accueil"><ul><li><b>Fait à la main</b>Sur tablette, trait par trait</li><li><b>4 à 5 h minimum</b>De travail sur chaque dessin</li><li><b>Tu payes après</b>Une fois le dessin terminé</li><li><b>3 retouches</b>Comprises dans chaque formule</li></ul></div>
+<section class="band" data-g="accueil"><div class="wrap">
+  <h2>Par où tu commences ?</h2>
+  <div class="mur">
+    <a href="#formules"><img src="amg.webp" alt=""><span><b>Les formules →</b>20, 40 ou 60 €</span></a>
+    <a href="#galerie"><img src="porsche.webp" alt="" style="object-position:50% 62%"><span><b>La galerie →</b>Mes derniers dessins</span></a>
+    <a href="#etapes"><img src="bmw.webp" alt="" style="object-position:50% 62%"><span><b>Comment ça marche →</b>De ta photo au dessin signé</span></a>
+  </div>
+</div></section>
+
+<style>
+#formules{background:var(--bg2);border-block:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.plan.top{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 20px 50px rgba(225,6,0,.15)}
+.plan .pic{background:#fff;aspect-ratio:3/2;overflow:hidden}
+.plan .pic img{width:100%;height:100%;object-fit:cover}
+.plan .body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.plan .tag{font-size:13px;color:#ff5a50;font-weight:600}
+.plan h3{font-size:30px}
+.price{font-family:"Saira Condensed";font-weight:800;font-size:52px;line-height:1;white-space:nowrap}
+.price small{font-size:16px;color:var(--mute);font-family:Inter;font-weight:500;margin-left:6px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;color:var(--mute)}
+.plan li{padding-left:24px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:3px;background:var(--red);transform:skewX(-20deg)}
+.plan .ex{font-size:13px;color:var(--mute)}
+.plan .btn{margin-top:auto}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+</style>
+<section class="band" id="formules" data-g="formules">
+  <div class="wrap">
+    <h2>Trois formules, un seul objectif : ta voiture</h2>
+    <p class="lead">Chaque dessin est fait à la main sur tablette, à partir de la photo de ta voiture, puis signé.</p>
+    <div class="plans" id="plans"></div>
+    <p class="lead">3 retouches sont comprises dans chaque formule. Tu payes une fois ton dessin terminé.</p>
+    <div class="next"><a class="btn ghost" href="#galerie">Voir la galerie →</a><a class="btn ghost" href="#faq">Une question ?</a></div>
+  </div>
+</section>
+
+<style>
+.mosaic{columns:3;column-gap:16px;margin-top:28px}
+.mosaic button{display:block;width:100%;padding:0;margin:0 0 16px;break-inside:avoid;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--ink);font:500 15px Inter,sans-serif;text-align:left;cursor:zoom-in}
+.mosaic button:hover{border-color:var(--red)}.mosaic img{width:100%;height:auto}
+.mosaic span{display:flex;justify-content:space-between;gap:10px;padding:12px 16px}.mosaic small{color:var(--mute);font-size:13px;white-space:nowrap}
+@media(max-width:900px){.mosaic{columns:2}}@media(max-width:560px){.mosaic{columns:1}}
+dialog{border:0;padding:0;background:transparent;color:#fff;max-width:96vw;max-height:94vh;margin:auto}dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog img{max-width:96vw;max-height:78vh;margin:auto;border-radius:10px}
+.zb{display:flex;align-items:center;gap:10px;padding-top:12px}.zb b{flex:1;text-align:center;font-size:15px}
+.zb button{min-width:48px;height:48px;border-radius:999px;border:1px solid #555;background:#1b1b1e;color:#fff;font:600 18px Inter,sans-serif;cursor:pointer}
+</style>
+<section class="band" id="galerie" data-g="galerie">
+  <div class="wrap">
+    <h2>Galerie</h2><p class="lead">Quelques-uns de mes derniers dessins. Touche une image pour la voir en grand.</p>
+    <div class="mosaic" id="mosaic"></div>
+    <div class="next"><a class="btn" href="#commande">Je veux le mien</a><a class="btn ghost" href="#formules">Voir les formules →</a></div>
+  </div>
+</section>
+<dialog id="zoom" aria-label="Dessin en grand"><img id="zi" alt=""><div class="zb"><button type="button" id="zp" aria-label="Dessin précédent">←</button><b id="zt"></b><button type="button" id="zn" aria-label="Dessin suivant">→</button><button type="button" id="zx" aria-label="Fermer">✕</button></div></dialog>
+
+
+<style>
+#etapes{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.step{padding:24px;border-left:3px solid var(--red);background:var(--bg)}
+.step b{font-family:"Saira Condensed";font-size:44px;color:var(--chrome);line-height:1;display:block;margin-bottom:8px}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{margin:0;color:var(--mute)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.steps{grid-template-columns:1fr;gap:12px}.step{padding:18px 20px}}
+</style>
+<section class="band" id="etapes" data-g="etapes">
+  <div class="wrap">
+    <h2>Comment ça marche</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Tu choisis ta formule</h3><p>Essentiel, Signature ou Prestige, selon le rendu que tu veux.</p></div>
+      <div class="step"><b>2</b><h3>Tu m'envoies ta voiture</h3><p>Une ou plusieurs photos nettes, plus tes envies : couleur de fond, décor, texte, plaque.</p></div>
+      <div class="step"><b>3</b><h3>Je dessine</h3><p>Compte 4 à 5 h de travail minimum. Je te montre l'avancement, et tu as 3 retouches comprises.</p></div>
+      <div class="step"><b>4</b><h3>Tu payes et tu reçois</h3><p>Tu payes seulement une fois le dessin terminé. Il est signé et en haute définition.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#faq .wrap{max-width:860px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;font-weight:500;color:#ff5a50}details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mute)}
+</style>
+<section class="band" id="faq" data-g="etapes"><div class="wrap">
+  <h2>Tes questions</h2>
+  <details><summary>Quelle photo je t'envoie ?</summary><p>Une photo nette, prise de jour, avec la voiture en entier. Si tu en as plusieurs sous différents angles, envoie-les toutes, surtout pour la Prestige.</p></details><details><summary>Ça prend combien de temps ?</summary><p>Un dessin me demande 4 à 5 h de travail minimum, plus pour une Prestige. On voit ensemble la date quand tu commandes. Si c'est pour un anniversaire, dis-le-moi dès le début.</p></details><details><summary>Je paye quand ?</summary><p>Après, une fois ton dessin terminé.</p></details><details><summary>Je peux demander des retouches ?</summary><p>Oui, 3 retouches sont comprises, quelle que soit ta formule.</p></details><details><summary>Je reçois quoi exactement ?</summary><p>Ton dessin signé, en fichier haute définition.</p></details><details><summary>Tu dessines toutes les voitures ?</summary><p>Oui, la tienne aussi : citadine, sportive, ancienne ou 4x4. Pas besoin d'avoir une GT3 RS !</p></details><details><summary>C'est possible pour offrir ?</summary><p>Oui. Il me faut juste une photo de la voiture, et tu peux faire ajouter un prénom ou un petit texte avec la Signature ou la Prestige.</p></details>
+  <div class="next"><a class="btn" href="#commande">Commander</a><a class="btn ghost" href="#formules">Voir les formules →</a></div>
+</div></section>
+
+<style>
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
+.choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice label{position:relative;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:var(--bg2);gap:2px}
+.choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.choice label:has(input:checked){border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.choice label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.choice strong{font-family:"Saira Condensed";font-size:22px;white-space:nowrap}
+.choice span{font-size:13px;color:var(--mute)}
+.recap{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px;position:sticky;top:90px}
+.recap .tb{position:absolute;right:22px;bottom:100%;height:92px;width:auto}
+.recap h3{font-size:28px;margin-bottom:12px}
+.recap pre{white-space:pre-wrap;font:14px/1.6 Inter,sans-serif;color:var(--mute);background:var(--bg);border-radius:10px;padding:14px;margin:0 0 16px;max-height:320px;overflow:auto}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin-bottom:16px}
+.total b{font-family:"Saira Condensed";font-size:40px;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.contact{display:grid;gap:8px;margin-top:16px}
+.contact a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.contact a:hover{border-color:var(--red)}
+#ok{color:#5fd38a;font-size:14px;min-height:20px;margin:8px 0 0}
+@media(min-width:861px){.recap{margin-top:70px}}@media(max-width:860px){.order{grid-template-columns:1fr}.recap{position:relative;top:0;margin-top:64px}}
+@media(max-width:420px){.choice{grid-template-columns:1fr}}
+</style>
+<section class="band" id="commande" data-g="commande">
+  <div class="wrap order">
+    <div>
+      <h2>Prépare ta commande</h2>
+      <p class="lead">Remplis le formulaire et clique sur « Envoyer ma commande » : je la reçois directement et je te recontacte.</p>
+      <form id="f" style="margin-top:24px">
+        <div class="choice" id="choice" role="radiogroup" aria-label="Formule"></div>
+        <label>Ta voiture (marque, modèle, couleur)<input id="car" required placeholder="Ex. : Golf 7 GTI blanche"></label>
+        <label>Décor et envies<textarea id="wish" placeholder="Couleur de fond, décor, texte ou plaque à ajouter, angle de vue…"></textarea></label>
+        <label>Ton prénom<input id="name" required autocomplete="given-name"></label>
+        <label>Comment te recontacter (Instagram, email ou téléphone)<input id="reach" required></label>
+        <input type="checkbox" name="botcheck" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="btn" type="submit" id="send">Envoyer ma commande</button>
+        <p class="note" style="margin:0">Tes infos servent seulement à te recontacter pour ton dessin.</p>
+        <p id="sent" role="status" style="margin:0;min-height:22px;font-weight:500"></p>
+      </form>
+    </div>
+    <aside class="recap" aria-live="polite">
+      <img class="tb" src="turbo.png" alt=""><h3>Ta demande</h3>
+      <pre id="msg"></pre>
+      <div class="total"><span>Total</span><b id="tot"></b></div>
+      <button class="btn" type="button" id="copy" style="width:100%">Copier ma demande</button>
+      <p id="ok"></p>
+      <div class="contact" id="contact"></div>
+      <p class="note"><b>Rien à payer maintenant</b>, tu payes une fois ton dessin terminé.</p>
+      <p class="note">Après ta commande, envoie-moi une ou plusieurs photos de ta voiture en message privé.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{width:56px;height:56px;border-radius:50%}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.webp" alt="">AB CAR <b>ART</b></a>
+    <span>Automotive illustration · Your car. Your story.</span>
+    <span><a href="https://instagram.com/ab_car_wash_42">Instagram</a> · <a href="https://www.tiktok.com/@ab1car1wash">TikTok</a></span>
+  </div>
+  <div class="wrap" id="legal" hidden style="margin-top:16px"><small><b>Mentions légales :</b> <span id="editeur"></span></small></div>
+</footer>
+
+<script>
+{
+  // À compléter : tes coordonnées pour recevoir les commandes
+  const CONTACT = { instagram: "ab_car_wash_42", tiktok: "ab1car1wash", email: "" };
+
+  const PLANS = [
+    {id:"essentiel", name:"Essentiel", price:20, tag:"Pour commencer", img:"mclaren.webp", ex:"Exemple : McLaren", alt:"Dessin d'une McLaren blanche vue de profil",
+      items:["Ta voiture vue de profil","Fond uni","Nom ou logo de la marque","Dessin signé, fichier haute définition","3 retouches comprises"]},
+    {id:"signature", name:"Signature", price:40, tag:"Le plus demandé", img:"gt3rs.webp", ex:"Exemple : Porsche 911 GT3 RS", top:true, alt:"Dessin d'une Porsche 911 GT3 RS devant des montagnes",
+      items:["Tout de l'Essentiel","Vue trois-quarts détaillée","Décor au choix (montagnes, ciel, route…)","Texte perso : nom, plaque, enseigne","Jantes et étriers détaillés","3 retouches comprises"]},
+    {id:"prestige", name:"Prestige", price:60, tag:"Le poster complet", img:"amg.webp", ex:"Exemple : Mercedes-AMG GLE", alt:"Poster fiche technique d'un Mercedes-AMG GLE avec plusieurs vues",
+      items:["Tout de la Signature","Poster multi-vues : avant, arrière, trois-quarts","Zooms sur les détails (phare, jante)","Fiche technique : moteur, puissance, vitesse","Style comics avec ton logo ou ton nom","3 retouches comprises"]}
+  ];
+
+  const GALLERY = [
+    {img:"gt3rs.webp", t:"Porsche 911 GT3 RS", f:"Signature"},
+    {img:"amg.webp", t:"Mercedes-AMG GLE", f:"Prestige"},
+    {img:"mclaren.webp", t:"McLaren", f:"Essentiel"},
+    {img:"porsche.webp", t:"Porsche, style pochoir", f:"Création"},
+    {img:"lambo.webp", t:"Lamborghini, vue de face", f:"Création"},
+    {img:"bmw.webp", t:"BMW M4 en montagne", f:"Création"}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+
+  $("plans").innerHTML = PLANS.map(p => `
+    <article class="plan${p.top ? " top" : ""}">
+      <div class="pic"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"></div>
+      <div class="body">
+        <span class="tag">${p.tag}</span>
+        <h3>${p.name}</h3>
+        <div class="price">${p.price} €<small>par dessin</small></div>
+        <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
+        <span class="ex">${p.ex}</span>
+        <a class="btn${p.top ? "" : " ghost"}" href="#commande" data-plan="${p.id}">Choisir ${p.name}</a>
+      </div>
+    </article>`).join("");
+
+  $("mosaic").innerHTML = GALLERY.map((g, i) => `<button type="button" data-z="${i}"><img src="${g.img}" alt="Dessin : ${esc(g.t)}" loading="lazy"><span>${g.t}<small>${g.f}</small></span></button>`).join("");
+  let zi = 0;
+  const zoom = i => { zi = (i + GALLERY.length) % GALLERY.length; const g = GALLERY[zi]; $("zi").src = g.img; $("zi").alt = "Dessin : " + g.t; $("zt").textContent = g.t; if (!$("zoom").open) $("zoom").showModal(); };
+  $("mosaic").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (b) zoom(+b.dataset.z); });
+  $("zp").addEventListener("click", () => zoom(zi - 1));
+  $("zn").addEventListener("click", () => zoom(zi + 1));
+  $("zx").addEventListener("click", () => $("zoom").close());
+  $("zoom").addEventListener("click", e => { if (e.target === $("zoom")) $("zoom").close(); });
+  $("zoom").addEventListener("keydown", e => { if (e.key === "ArrowRight") zoom(zi + 1); if (e.key === "ArrowLeft") zoom(zi - 1); });
+
+  $("choice").innerHTML = PLANS.map((p, i) => `
+    <label><input type="radio" name="plan" value="${p.id}"${i === 1 ? " checked" : ""}><strong>${p.name}</strong><span>${p.price} €</span></label>`).join("");
+
+  const links = [];
+  if (CONTACT.instagram) links.push(`<a href="https://instagram.com/${encodeURIComponent(CONTACT.instagram)}">Instagram : @${esc(CONTACT.instagram)}</a>`);
+  if (CONTACT.tiktok) links.push(`<a href="https://www.tiktok.com/@${encodeURIComponent(CONTACT.tiktok)}">TikTok : @${esc(CONTACT.tiktok)}</a>`);
+  if (CONTACT.email) links.push(`<a href="mailto:${esc(CONTACT.email)}">Email : ${esc(CONTACT.email)}</a>`);
+  $("contact").innerHTML = links.length ? `<span class="note" style="margin:0">Envoie-la-moi en message privé :</span>` + links.join("") : "";
+
+  const plan = () => PLANS.find(p => p.id === (document.querySelector('input[name=plan]:checked') || {}).value) || PLANS[1];
+  const update = () => {
+    const p = plan();
+    const v = id => $(id).value.trim();
+    $("msg").textContent =
+`Bonjour AB Car Art !
+Je souhaite commander un dessin.
+
+Formule : ${p.name} (${p.price} €)
+Voiture : ${v("car") || "…"}
+Envies : ${v("wish") || "…"}
+
+Prénom : ${v("name") || "…"}
+Contact : ${v("reach") || "…"}`;
+    $("tot").textContent = p.price + " €";
+  };
+  $("f").addEventListener("input", update);
+  const FORM_URL = "https://formspree.io/f/mqpbelpy";
+  $("f").addEventListener("submit", async e => {
+    e.preventDefault(); update();
+    const p = plan(), v = id => $(id).value.trim(), btn = $("send"), out = $("sent");
+    if ($("botcheck").checked) return;
+    btn.disabled = true; btn.textContent = "Envoi en cours…"; out.style.color = "var(--mute)"; out.textContent = "";
+    try {
+      const r = await fetch(FORM_URL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify({
+          _subject: `Nouvelle commande AB Car Art : ${p.name} (${p.price} €)`,
+          "Formule": `${p.name} (${p.price} €)`,
+          "Voiture": v("car"),
+          "Envies": v("wish") || "Aucune précision",
+          "Prénom": v("name"),
+          "Contact": v("reach")
+        })
+      });
+      if (!r.ok) throw new Error("Erreur " + r.status);
+      out.style.color = "#5fd38a";
+      out.textContent = "Commande envoyée ! Je te recontacte très vite. Envoie-moi aussi les photos de ta voiture en DM.";
+      $("f").reset(); document.querySelector('input[name=plan][value="' + p.id + '"]').checked = true; update();
+    } catch (err) {
+      out.style.color = "#ff6b6b";
+      out.textContent = "L'envoi n'a pas marché. Copie ta demande à droite et envoie-la-moi en DM.";
+    }
+    btn.disabled = false; btn.textContent = "Envoyer ma commande";
+  });
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-plan]");
+    if (!a) return;
+    const r = document.querySelector(`input[name=plan][value="${a.dataset.plan}"]`);
+    if (r) { r.checked = true; update(); }
+  });
+
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("msg").textContent); $("ok").textContent = "Demande copiée ! Colle-la dans ton message."; }
+    catch (err) { $("ok").textContent = "Copie impossible ici : sélectionne le texte au-dessus et copie-le."; }
+  });
+
+  // pages : une seule affichée à la fois, selon le #lien
+  const NOMS = {accueil:"", formules:"Formules", galerie:"Galerie", etapes:"Comment ça marche", commande:"Commander"};
+  const nav = document.querySelector(".nav"), bg = $("burger");
+  const ouvre = o => { nav.classList.toggle("open", o); bg.setAttribute("aria-expanded", o); };
+  bg.addEventListener("click", () => ouvre(!nav.classList.contains("open")));
+  document.addEventListener("click", e => { if (!nav.contains(e.target) || e.target.closest(".nav a")) ouvre(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") ouvre(false); });
+  const montre = () => {
+    page(); const h = location.hash.slice(1), v = document.documentElement.dataset.v;
+    if ($("zoom").open) $("zoom").close();
+    document.title = (NOMS[v] ? NOMS[v] + " • " : "") + "AB Car Art";
+    nav.querySelectorAll(".links a").forEach(a => (h || "top") === a.hash.slice(1) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    h === "faq" ? $("faq").scrollIntoView({behavior: "instant"}) : scrollTo({top: 0, behavior: "instant"});
+  };
+  addEventListener("hashchange", montre); montre();
+
+  // Turbo se suspend sous le bandeau quand on descend
+  const pk = $("peek"), tt = pk.querySelector(".pt img");
+  const place = () => { const m = nav.clientWidth - 100; let x = 16; for (let i = 0; i < 8; i++) { x = 16 + Math.random() * (m - 16); if (Math.abs(x - pk.offsetLeft) > 60) break; } pk.style.left = x + "px"; };
+  const voir = () => pk.classList.toggle("go", scrollY > 60);
+  place(); voir(); addEventListener("scroll", voir, {passive: true}); addEventListener("resize", place);
+  const tetes = ["dents", "rire", "langue", "oh", "coin"].map(n => "turbo_face_" + n + ".png"); let nt = 0;
+  tt.addEventListener("animationiteration", () => { place(); tt.src = tetes[nt = (nt + 1) % tetes.length]; });
+
+  // Mentions légales : à remplir avec le SIRET. Tant que c'est vide, le bloc reste caché.
+  const LEGAL = {nom: "", siret: "", adresse: "", contact: ""};
+  if (LEGAL.nom && LEGAL.siret) { $("legal").hidden = false; $("editeur").textContent = `${LEGAL.nom}, entrepreneur individuel, SIRET ${LEGAL.siret}, ${LEGAL.adresse}. Contact : ${LEGAL.contact}. Site hébergé par Vercel Inc.`; }
+
+  update();
+}
+</script>
+</body>
+</html>
